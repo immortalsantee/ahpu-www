@@ -392,6 +392,66 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;margin-top:110px}
 .no-js .rv{opacity:1;transform:none}
 
 /* responsive */
+/* radar */
+.rd-sec{background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px) 0 0/26px 26px,radial-gradient(700px 500px at 25% 50%,rgba(34,195,238,.09),transparent 65%)}
+.rd-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+.rd-left{display:flex;flex-direction:column;align-items:center;gap:26px}
+.radar{position:relative;width:100%;max-width:540px;aspect-ratio:1;user-select:none}
+.radar svg.rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.radar .rings circle,.radar .rings line{fill:none;stroke:rgba(255,255,255,.1);stroke-width:1;vector-effect:non-scaling-stroke}
+.rd-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg 285deg,rgba(34,195,238,.03) 300deg,rgba(34,195,238,.3) 360deg);will-change:transform;pointer-events:none}
+.rd-sweep::after{content:"";position:absolute;left:50%;top:0;width:2px;height:50%;margin-left:-1px;background:linear-gradient(0deg,rgba(34,195,238,.2),rgba(34,195,238,.9));box-shadow:0 0 12px rgba(34,195,238,.8)}
+.rd-core{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 50% 35%,#16203d,#0b1020);border:1px solid rgba(34,195,238,.35);box-shadow:0 0 40px -6px rgba(34,195,238,.45);z-index:3}
+.rd-core b{font-family:var(--display);font-size:1.2rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.rd-core small{font-size:.58rem;letter-spacing:.16em;color:var(--muted);display:flex;align-items:center;gap:5px;justify-content:center;margin-top:3px}
+.rd-core small::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.blip{position:absolute;transform:translate(-50%,-22px);display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--muted);font:500 .78rem/1.2 Inter,system-ui,sans-serif;cursor:pointer;z-index:2;white-space:nowrap;padding:0}
+.blip .bd{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#0c1224;border:1px solid var(--line2);color:var(--cyan);transition:border-color .3s,box-shadow .3s,color .3s,transform .3s}
+.blip .bd .i{width:20px;height:20px}
+.blip:hover .bd,.blip:focus-visible .bd{transform:scale(1.08);border-color:rgba(34,195,238,.5)}
+.blip:focus-visible{outline:none}.blip:focus-visible span{color:#fff}
+.blip.ping .bd{border-color:rgba(34,195,238,.75);box-shadow:0 0 0 4px rgba(34,195,238,.12),0 0 22px rgba(34,195,238,.45);color:#fff}
+.blip.sel span{color:#fff}.blip.sel .bd{border-color:rgba(167,139,250,.8);box-shadow:0 0 0 4px rgba(139,92,246,.18)}
+.blip.flag{color:var(--amber)}
+.blip.flag .bd{color:var(--amber);border-color:var(--amber);box-shadow:0 0 0 5px rgba(251,191,36,.14),0 0 28px rgba(251,191,36,.45);animation:rdpulse 1.6s ease-in-out infinite}
+@keyframes rdpulse{50%{box-shadow:0 0 0 9px rgba(251,191,36,.06),0 0 34px rgba(251,191,36,.55)}}
+.rd-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;font-size:.9rem;color:var(--muted)}
+.rd-legend span{display:inline-flex;align-items:center;gap:8px}
+.rd-legend i{width:9px;height:9px;border-radius:50%;background:var(--cyan)}.rd-legend i.w{background:var(--amber)}
+.rd-legend em{font-style:normal;color:var(--dim)}
+.rd-right{display:flex;flex-direction:column;gap:22px;min-width:0}
+.rd-card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line2);border-radius:var(--radius);padding:28px}
+.rd-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font-size:.82rem;color:var(--dim)}
+.rd-badge{font-size:.7rem;font-weight:700;letter-spacing:.1em;padding:.32rem .7rem;border-radius:8px;background:rgba(251,191,36,.14);color:var(--amber)}
+.rd-badge.ok{background:rgba(52,211,153,.13);color:var(--green)}
+.rd-card h3{font-family:var(--display);font-size:clamp(1.25rem,2vw,1.55rem);font-weight:600;letter-spacing:-.02em;color:#fff;line-height:1.25;margin-bottom:14px}
+.rd-card ul{list-style:none;display:grid;gap:10px;margin-bottom:18px}
+.rd-card li{position:relative;padding-left:20px;color:#c9d0e2;font-size:.94rem}
+.rd-card li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.rd-card.ok li::before{background:var(--green)}
+.rd-link{display:inline-flex;align-items:center;gap:.45rem;color:var(--cyan);font-weight:600;font-size:.95rem;text-decoration:none}
+.rd-link:hover{gap:.7rem}
+.rd-swap{transition:opacity .35s,transform .35s}.rd-swap.out{opacity:0;transform:translateY(6px)}
+.rd-ai{display:flex;align-items:center;gap:10px;font-weight:600;color:#fff;margin-bottom:16px}
+.rd-ai .dot{width:10px;height:10px;border-radius:50%;background:var(--grad);box-shadow:0 0 10px rgba(139,92,246,.8)}
+.rd-ai .kbd{margin-left:auto}
+.rd-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.rd-chip{font:500 .86rem Inter,system-ui,sans-serif;color:#c9d0e2;background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:99px;padding:.5rem .9rem;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.rd-chip:hover{border-color:rgba(34,195,238,.45)}
+.rd-chip[aria-pressed="true"]{color:var(--cyan);border-color:rgba(34,195,238,.6);background:rgba(34,195,238,.08)}
+.rd-ans{min-height:96px;background:rgba(34,195,238,.05);border:1px solid rgba(34,195,238,.2);border-radius:14px;padding:16px 18px;color:#dbe2f1;font-size:.94rem;margin-bottom:16px}
+.rd-ans small{display:block;color:var(--dim);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.rd-ans .cur{display:inline-block;width:7px;height:1em;background:var(--cyan);vertical-align:-.15em;margin-left:2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (max-width:1080px){.rd-grid{grid-template-columns:minmax(0,1fr);gap:44px}}
+@media (max-width:640px){
+  .blip{font-size:.66rem;gap:4px;transform:translate(-50%,-17px)}
+  .blip .bd{width:34px;height:34px}.blip .bd .i{width:16px;height:16px}
+  .rd-core{width:64px;height:64px;margin:-32px 0 0 -32px}.rd-core b{font-size:.95rem}
+  .rd-card{padding:22px}
+  .radar{width:88%}
+}
+
 @media (max-width:1080px){
   .hero-in{grid-template-columns:minmax(0,1fr);gap:70px}
   .hero-copy{text-align:center}.hero-sub{margin-inline:auto}.hero-actions,.hero-trust{justify-content:center}
@@ -683,6 +743,38 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;margin-top:110px}
         <div class="ico c-amber"><svg class="i"><use href="#i-printer"/></svg></div>
         <h3>Printing that just works</h3>
         <p>Thermal receipts and KOTs print straight from the browser, with a print-fail log so nothing goes missing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RADAR -->
+<section id="live" class="rd-sec cv">
+  <div class="wrap">
+    <div class="head center rv">
+      <span class="eyebrow">Always connected</span>
+      <h2 class="h2">Every part of your restaurant, <br><span class="grad-text">on one screen.</span></h2>
+      <p class="lead" style="margin-inline:auto">POS, kitchen, stock, payments and the books all talk to each other. When something needs a look, Ahpu shows it to you. Tap any module to see what it's doing.</p>
+    </div>
+    <div class="rd-grid">
+      <div class="rd-left rv">
+        <div class="radar" id="radar">
+          <svg class="rings" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.5"/><circle cx="50" cy="50" r="33"/><circle cx="50" cy="50" r="16.5"/><line x1="50" y1=".5" x2="50" y2="99.5"/><line x1=".5" y1="50" x2="99.5" y2="50"/></svg>
+          <div class="rd-sweep" id="rdSweep" aria-hidden="true"></div>
+          <div class="rd-core" aria-hidden="true"><b>Ahpu</b><small>LIVE</small></div>
+        </div>
+        <div class="rd-legend"><span><i></i><b id="rdOk">10</b>&nbsp;in sync</span><span><i class="w"></i>1 needs a look</span><em>Tap a module</em></div>
+      </div>
+      <div class="rd-right rv" style="--d:.1s">
+        <div class="rd-card" id="rdCard" aria-live="polite">
+          <div class="rd-swap" id="rdSwap"></div>
+        </div>
+        <div class="rd-card">
+          <div class="rd-ai"><span class="dot"></span>Ask Ahpu AI <span class="kbd">Ctrl /</span></div>
+          <div class="rd-chips" id="rdChips"></div>
+          <div class="rd-ans" id="rdAns" aria-live="polite"></div>
+          <a class="rd-link" href="#ai">Meet Ahpu AI <svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
       </div>
     </div>
   </div>
@@ -1068,6 +1160,84 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;margin-top:110px}
 
   /* run loops only while visible */
   function whenVisible(el,start,stop){var on=false;new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!on){on=true;start()}else if(!v&&on){on=false;stop&&stop()}},{threshold:.15}).observe(el)}
+
+  /* radar */
+  (function(){
+    var radar=$('#radar'); if(!radar) return;
+    var sweep=$('#rdSweep'), swap=$('#rdSwap'), card=$('#rdCard'), chipsEl=$('#rdChips'), ans=$('#rdAns');
+    var M=[
+      {k:'ird',n:'IRD billing',ic:'bank',a:10,r:.86,ok:['Every bill synced with IRD','13% VAT handled correctly on mixed bills.','Sales register and VAT return ready in the IRD portal layout.'],href:'#reports',lt:'See the IRD reports'},
+      {k:'acc',n:'Accounting',ic:'scale',a:42,r:.44,ok:['Trial balance is balanced','Bills, payments, returns and voids post to the journal as they happen.','Balance sheet and income statement are always up to date.'],href:'#accounting',lt:'See the accounting'},
+      {k:'inv',n:'Inventory',ic:'box',a:72,r:.8,ok:['Stock is moving with every sale','Recipes take ingredients out of stock each time an item sells.','Buy in kg, use in grams. Every screen converts for you.'],href:'#features',lt:'See inventory & recipes',
+        flag:{b:'LOW STOCK',t:'Chicken and paneer are running low',l:['Chicken: 2.4 kg left, below the 5 kg re-order level.','Paneer: 1.1 kg left, below the 3 kg re-order level.','Both can go straight to a purchase order in one click.'],lt:'Turn low stock into a purchase order',chip:0}},
+      {k:'prn',n:'Printing',ic:'printer',a:106,r:.5,ok:['All printers are printing','Receipts and KOTs print straight from the browser.','Anything that fails goes into the print-fail log.'],href:'#features',lt:'See printing',
+        flag:{b:'PRINT FAILED',t:"A KOT didn't reach the grill printer",l:['Table 3 · KOT #218 failed at 7:42 PM and is in the print-fail log.','The order is still on the grill kitchen screen.','Staff can ask AI Support in the mobile app what went wrong.'],lt:'See the print-fail log',chip:1}},
+      {k:'pur',n:'Purchases',ic:'truck',a:138,r:.86,ok:['2 purchase orders on the way','Record the purchase straight from the order when it arrives.','Vendor balances, dues and VAT are kept for every vendor.'],href:'#features',lt:'See purchasing'},
+      {k:'pay',n:'Fonepay',ic:'qr',a:172,r:.62,ok:['Rs 38,450 received by Fonepay today','Each order gets its own dynamic QR, signed to that order.','When the right amount arrives, the bill is created on its own.'],href:'#payments',lt:'See how payments work',
+        flag:{b:'AMOUNT MISMATCH',t:'Table 7 paid Rs 1,150 on a Rs 1,250 bill',l:["The amounts didn't match, so Ahpu stopped and didn't create the bill.",'The QR is signed to order #A-1057, so the payment stays on that table.','Check and reconcile it from the order popup.'],lt:'See how payments work',chip:3}},
+      {k:'kds',n:'KDS',ic:'flame',a:204,r:.44,ok:['3 orders cooking, no paper KOTs','Orders go to the right screen: bar, grill or main.','Status syncs back to the POS and the waiter app.'],href:'#pos',lt:'See kitchen & floor'},
+      {k:'cus',n:'Customers',ic:'users',a:228,r:.88,ok:['Wallets and credit are up to date','Credit limits, dues and prepaid wallets in one place.','SMS campaigns and birthday greetings sent from Ahpu.'],href:'#reports',lt:'See customer reports',
+        flag:{b:'DUE OVER 30 DAYS',t:'3 credit customers are past 30 days',l:['Rs 18,600 is due in total, shown in the customer aging report.','Download a statement with item details for each customer.','Take one payment against many bills at once.'],lt:'See customer reports',chip:2}},
+      {k:'stf',n:'Staff',ic:'nfc',a:258,r:.62,ok:['11 staff clocked in for the evening shift','Clock in with an NFC card, Face ID or user code.','Attendance goes straight into the reports.'],href:'#features',lt:'See staff & shifts'},
+      {k:'tbl',n:'Tables & QR',ic:'grid',a:292,r:.86,ok:['9 of 16 tables in use','Guests scan the table QR to order or call a waiter.','Transfer tables and take bookings from the floor plan.'],href:'#features',lt:'See tables & QR ordering'},
+      {k:'pos',n:'POS',ic:'receipt',a:326,r:.46,ok:['14 open orders right now','Add items, split payments and apply discounts in seconds.','Works on desktop, tablet and phone.'],href:'#pos',lt:'See the POS'}
+    ];
+    var CH=[
+      {q:'Draft a purchase: 10 kg chicken',s:'Ahpu AI · draft',a:'Draft purchase ready: Chicken, 10 kg @ Rs 480 = Rs 4,800. Pick the vendor, check it and save.'},
+      {q:"Why didn't the KOT print?",s:'AI Support · mobile app',a:"The grill printer didn't respond at 7:42 PM. Check its power and network cable, then print KOT #218 again from the print-fail log."},
+      {q:'Open the customer aging report',s:'Ahpu AI · navigate',a:'Opening Customer Aging…'},
+      {q:'Open payment method sales',s:'Ahpu AI · navigate',a:'Opening Payment Method Sales…'},
+      {q:'Add Rs 800 gas expense, paid cash',s:'Ahpu AI · preview',a:'Expense: Gas · Rs 800 · Cash · today. Confirm to save.'}
+    ];
+    var els=M.map(function(m){
+      var b=d.createElement('button');b.type='button';b.className='blip';
+      var rad=m.a*Math.PI/180;b.style.left=(50+m.r*49*Math.sin(rad))+'%';b.style.top=(50-m.r*49*Math.cos(rad))+'%';
+      b.innerHTML='<span class="bd"><svg class="i"><use href="#i-'+m.ic+'"/></svg></span><span>'+m.n+'</span>';
+      b.setAttribute('aria-label',m.n);
+      b.addEventListener('click',function(){pick(m,true)});
+      radar.appendChild(b);m.el=b;return b;
+    });
+    var flags=M.filter(function(m){return m.flag}), fi=0, flagged=null, pending=null, held=0;
+    function setFlag(m){if(flagged)flagged.el.classList.remove('flag');flagged=m;m.el.classList.add('flag')}
+    function render(m){
+      var f=(m===flagged)&&m.flag, items=f?f.l:m.ok.slice(1);
+      M.forEach(function(x){x.el.classList.toggle('sel',x===m&&x!==flagged)});
+      swap.classList.add('out');
+      setTimeout(function(){
+        card.classList.toggle('ok',!f);
+        swap.innerHTML='<div class="rd-top"><span class="rd-badge'+(f?'':' ok')+'">'+(f?f.b:'IN SYNC')+'</span><span>'+m.n+' · just now</span></div><h3>'+(f?f.t:m.ok[0])+'</h3><ul>'+items.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul><a class="rd-link" href="'+m.href+'">'+(f?f.lt:m.lt)+' <svg class="i"><use href="#i-arrow"/></svg></a>';
+        swap.classList.remove('out');
+      },reduce?0:250);
+      if(f)ask(f.chip);
+    }
+    function pick(m,user){if(user)held=performance.now()+15000;render(m)}
+    var typing=null;
+    function ask(i){
+      $$('.rd-chip',chipsEl).forEach(function(c,j){c.setAttribute('aria-pressed',j===i)});
+      clearInterval(typing);var c=CH[i],n=0;
+      if(reduce){ans.innerHTML='<small>'+c.s+'</small>'+c.a;return}
+      ans.innerHTML='<small>'+c.s+'</small><span></span><i class="cur"></i>';var sp=ans.querySelector('span');
+      typing=setInterval(function(){n+=2;sp.textContent=c.a.slice(0,n);if(n>=c.a.length){clearInterval(typing)}},22);
+    }
+    CH.forEach(function(c,i){var b=d.createElement('button');b.type='button';b.className='rd-chip';b.textContent=c.q;b.addEventListener('click',function(){held=performance.now()+15000;ask(i)});chipsEl.appendChild(b)});
+    setFlag(flags[0]);render(flags[0]);
+    if(reduce) return;
+    var raf=null,last=null,ang=0,PER=7000,turns=0;
+    function frame(t){
+      var dt=last==null?0:Math.min(t-last,100);last=t;
+      var prev=ang;ang=(ang+dt/PER*360)%360;
+      if(ang<prev){turns++;if(turns%2===0&&t>held){fi=(fi+1)%flags.length;pending=flags[fi]}}
+      sweep.style.transform='rotate('+ang+'deg)';
+      M.forEach(function(m){
+        var crossed=prev<=ang?(m.a>prev&&m.a<=ang):(m.a>prev||m.a<=ang);
+        if(!crossed)return;
+        m.el.classList.add('ping');setTimeout(function(){m.el.classList.remove('ping')},900);
+        if(m===pending){pending=null;setFlag(m);if(t>held)render(m)}
+      });
+      raf=requestAnimationFrame(frame);
+    }
+    whenVisible(radar,function(){last=null;raf=requestAnimationFrame(frame)},function(){cancelAnimationFrame(raf)});
+  })();
 
   /* spotlight on tiles */
   $$('.tile').forEach(function(t){t.addEventListener('pointermove',function(e){var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')})});
